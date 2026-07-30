@@ -1,0 +1,17 @@
+{
+  "name": "minna-no-baby",
+  "version": "1.0.0",
+  "description": "みんなで言葉を与えて育てる赤ちゃん育成ゲーム。投稿の内容しだいで可愛くも異形にも育つ。",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "TICK_MINUTES=1 node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

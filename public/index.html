@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>みんなのあかちゃん</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>👶 みんなのあかちゃん</h1>
+    <p class="tagline">みんなの ことばを たべて そだつ。なにに なるかは だれも しらない。</p>
+  </header>
+
+  <main class="layout">
+    <!-- 赤ちゃん表示エリア -->
+    <section class="baby-panel">
+      <div class="baby-meta">
+        <span id="stage" class="stage-badge">…</span>
+        <span id="age" class="age-label"></span>
+      </div>
+
+      <div id="babyStage" class="baby-stage">
+        <div id="babyContainer" class="baby-container"></div>
+      </div>
+
+      <p id="mood" class="mood"></p>
+
+      <div id="changes" class="changes"></div>
+
+      <div class="countdown-box">
+        <span>つぎの へんかまで</span>
+        <strong id="countdown">--:--</strong>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><label>かわいさ</label><div class="bar"><div id="stat-cuteness" class="fill cute"></div></div></div>
+        <div class="stat"><label>ぶきみさ</label><div class="bar"><div id="stat-creepiness" class="fill creepy"></div></div></div>
+        <div class="stat"><label>げんき</label><div class="bar"><div id="stat-vitality" class="fill vital"></div></div></div>
+        <div class="stat"><label>こんとん</label><div class="bar"><div id="stat-chaos" class="fill chaos"></div></div></div>
+      </div>
+    </section>
+
+    <!-- タイムライン -->
+    <section class="timeline-panel">
+      <h2>タイムライン</h2>
+      <p class="hint">きぶん・ひとりごと・つぶやき、なんでもOK。ことばが あかちゃんの えいようになる。</p>
+
+      <form id="postForm" class="post-form">
+        <input id="nameInput" type="text" placeholder="なまえ (にんい)" maxlength="20">
+        <textarea id="textInput" placeholder="いま どんな きぶん?" maxlength="200" required></textarea>
+        <div class="form-footer">
+          <span id="feedback" class="feedback"></span>
+          <button type="submit">ことばを あげる</button>
+        </div>
+      </form>
+
+      <ul id="postList" class="post-list"></ul>
+    </section>
+  </main>
+
+  <!-- 成長アルバム -->
+  <section class="album-panel">
+    <h2>せいちょう アルバム</h2>
+    <p class="hint">1じかんごとの すがたの きろく。</p>
+    <div id="album" class="album"></div>
+  </section>
+
+  <footer class="site-footer">ことばは えらんで あげてね。あかちゃんは ぜんぶ おぼえているから。</footer>
+
+  <script src="babyRenderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
