@@ -19,6 +19,14 @@ const MAX_POSTS = 500;
 
 const app = express();
 app.use(express.json());
+// ネイティブアプリ(Expo)からのアクセスを許可する
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 // --- 状態の読み込み ---

@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "みんなのあかちゃん",
+    "slug": "minna-no-baby",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#17131f",
+    "splash": {
+      "backgroundColor": "#17131f"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.minnanobaby.app",
+      "usesCleartextTraffic": true
+    }
+  }
+}
