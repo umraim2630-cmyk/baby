@@ -15,6 +15,10 @@ function BabyModel({ appearance }) {
 
   useEffect(() => {
     bornAt.current = null;
+    // 動作診断: 3Dモデルが組み上がったことをMetroのログに出す
+    let meshCount = 0;
+    baby.traverse((o) => { if (o.isMesh) meshCount += 1; });
+    console.log(`[baby3d] あかちゃんのモデルを生成しました (メッシュ数: ${meshCount})`);
     return () => disposeBaby(baby);
   }, [baby]);
 
@@ -103,6 +107,7 @@ export default function BabyView({ appearance }) {
         if (gl.debug) gl.debug.checkShaderErrors = false;
         hardenGl(gl);
         camera.lookAt(0, 0, 0);
+        console.log('[baby3d] 3D描画コンテキストの準備ができました');
       }}
     >
       <color attach="background" args={['#17131f']} />
