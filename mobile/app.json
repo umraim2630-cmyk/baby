@@ -5,6 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
     "backgroundColor": "#17131f",
     "splash": {
       "backgroundColor": "#17131f"

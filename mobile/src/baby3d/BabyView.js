@@ -73,13 +73,31 @@ function BabyModel({ appearance }) {
   return <primitive ref={ref} object={baby} position={[0, -1.02, 0]} />;
 }
 
+// Expo(expo-gl)は、本来空文字を返すべき箇所で undefined を返すことがある。
+// three.js はその戻り値に .trim() を呼ぶため、そのままだと描画時に落ちる。
+// GLコンテキストのメソッドをラップして、undefined/null を空文字に正規化する。
+function hardenGl(renderer) {
+  const gl = renderer?.getContext?.();
+  if (!gl) return;
+  const stringMethods = ['getProgramInfoLog', 'getShaderInfoLog'];
+  for (const name of stringMethods) {
+    const original = gl[name];
+    if (typeof original !== 'function') continue;
+    gl[name] = (...args) => {
+      const result = original.apply(gl, args);
+      return result == null ? '' : result;
+    };
+  }
+}
+
 export default function BabyView({ appearance }) {
   return (
     <Canvas
       style={{ flex: 1 }}
       camera={{ position: [0, 0.3, 4.2], fov: 42 }}
       gl={{ antialias: true }}
-      onCreated={({ scene, camera }) => {
+      onCreated={({ gl, camera }) => {
+        hardenGl(gl);
         camera.lookAt(0, 0, 0);
       }}
     >
