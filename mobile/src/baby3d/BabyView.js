@@ -97,6 +97,10 @@ export default function BabyView({ appearance }) {
       camera={{ position: [0, 0.3, 4.2], fov: 42 }}
       gl={{ antialias: true }}
       onCreated={({ gl, camera }) => {
+        // three.js のシェーダーエラーチェックは info-log を読んで .trim() する。
+        // expo-gl はそこで undefined を返すため、チェック自体を無効化して回避する
+        // (描画には影響しない)。あわせてGLコンテキストにもガードを掛ける。
+        if (gl.debug) gl.debug.checkShaderErrors = false;
         hardenGl(gl);
         camera.lookAt(0, 0, 0);
       }}
